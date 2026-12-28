@@ -1,5 +1,5 @@
 <template>
-  <svg v-if="useSvg" class="icon" aria-hidden="true">
+  <svg v-if="useSvg" class="icon" :style="iconSize" aria-hidden="true">
     <use :xlink:href="iconname"></use>
   </svg>
   <i v-else class="iconfont" :class="iconname"></i>
@@ -9,6 +9,8 @@
 export default {
   name: 'icon',
   props: {
+    width: [Number, String],
+    height: [Number, String],
     type: {
       type: String,
       default: 'svg'
@@ -25,6 +27,10 @@ export default {
     }
   },
   computed: {
+    iconSize() {
+      const size = value => typeof value === 'number' ? `${value}px` : value
+      return { width: size(this.width), height: size(this.height) }
+    },
     iconname() {
       let hash = this.type === 'svg' ? '#' : ''
       console.log(hash)

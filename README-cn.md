@@ -119,6 +119,7 @@ import '@/assets/iconfont/iconfont.js'
 
 <!-- symbol,svg -->
 <icon name="password"></icon>
+<icon name="logo" width="2em" :height="24"></icon>
 ```
 
 简单demo：[here](https://ganl.github.io/vue-icon-font/demo/)
